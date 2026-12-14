@@ -11,14 +11,17 @@ import re
 import sys
 
 # git, возможно с опциями (-C path, -c key=value), затем commit или push
-GIT_WRITE = re.compile(r"(?:^|[;&|(`\s])git(?:\s+-[Cc]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+(commit|push)(?![\w-])")
+GIT_WRITE = re.compile(r"(?:^|[;&|(`\s])git(?:\.exe)?(?:\s+-[Cc]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+(commit|push)(?![\w-])", re.I)
 
 
 def main() -> int:
     try:
-        command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
-    except (json.JSONDecodeError, AttributeError):
-        return 0  # не наш формат - не мешаем
+        event = json.load(sys.stdin)
+        command = event.get("tool_input", {}).get("command", "")
+    except (json.JSONDecodeError, AttributeError, TypeError):
+        return 2
+    if not isinstance(command, str):
+        return 2
     match = GIT_WRITE.search(command)
     if not match or os.environ.get("ALLOW_GIT_WRITE") == "1":
         return 0

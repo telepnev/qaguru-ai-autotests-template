@@ -49,3 +49,7 @@ class BookShelfApi:
     def discount(self, price: float, percent: float) -> httpx.Response:
         return self._call(f"Посчитать цену {price} со скидкой {percent}%", "GET",
                           "/practice/discount", params={"price": price, "percent": percent})
+
+    def login(self, username: str, password: str) -> httpx.Response:
+        return self._call("Проверить вход по длине пароля", "POST", "/practice/login",
+                          body={"username": username, "password": password})

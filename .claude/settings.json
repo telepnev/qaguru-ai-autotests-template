@@ -1,10 +1,14 @@
+
 {
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "Bash",
         "hooks": [
-          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_git.py\""}
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_git.py\""
+          }
         ]
       }
     ],
@@ -12,7 +16,10 @@
       {
         "matcher": "Edit|Write",
         "hooks": [
-          {"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/lint_on_write.py\""}
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/lint_on_write.py\""
+          }
         ]
       }
     ]
